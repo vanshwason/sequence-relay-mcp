@@ -5,7 +5,7 @@
 # Sequence Relay
 
 **MCP server and panel for Adobe Premiere Pro.**<br>
-Let Claude or any other AI assistant edit in the Premiere Pro on your own computer.<br>
+Let Claude or any other AI assistant edit video in the Premiere Pro on your own computer.<br>
 56 checked tools, every edit undoable, nothing sent anywhere.
 
 ![Windows and macOS](https://img.shields.io/badge/Windows%20%7C%20macOS-171c36?style=flat-square)

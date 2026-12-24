@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sequence Relay: MCP server for Adobe Premiere Pro, for Claude and other AI assistants</title>
-<meta name="description" content="Free, open-source MCP server and panel that lets Claude or any other AI assistant edit video in the Adobe Premiere Pro on your own computer. 56 checked tools, local only, Windows and macOS.">
+<meta name="description" content="Edit video in Adobe Premiere Pro with Claude or any other AI assistant. Sequence Relay is a free, open-source MCP server and panel: 56 checked tools, local only, Windows and macOS.">
 <link rel="canonical" href="https://vanshwason.github.io/sequence-relay-mcp/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sequence Relay: MCP server for Adobe Premiere Pro, for Claude and other AI assistants">
-<meta property="og:description" content="Free, open-source MCP server and panel that lets Claude or any other AI assistant edit video in the Adobe Premiere Pro on your own computer. 56 checked tools, local only, Windows and macOS.">
+<meta property="og:description" content="Edit video in Adobe Premiere Pro with Claude or any other AI assistant. Sequence Relay is a free, open-source MCP server and panel: 56 checked tools, local only, Windows and macOS.">
 <meta property="og:url" content="https://vanshwason.github.io/sequence-relay-mcp/">
 <style>*{box-sizing:border-box}body{margin:0;background:#0b0e1e;color:#d9def5;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:860px;margin:0 auto;padding:24px 20px 56px}img{max-width:100%;height:auto;display:block;border-radius:14px}
@@ -25,15 +25,15 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid #262d5c;font-size:.
 <main>
 <img src="assets/hero.svg" width="1200" height="440" alt="Describe the cut. Watch it happen. A typed request becomes four tool calls: razor, remove_clips, add_transition, export_sequence.">
 <h1>Sequence Relay</h1>
-<p class="sub">An open-source MCP server for Adobe Premiere Pro. Works with Claude and other AI assistants.</p>
+<p class="sub">An open-source MCP server for Adobe Premiere Pro. Edit video in Premiere Pro with Claude or any other AI assistant.</p>
 <p>Sequence Relay is a free, open-source <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) server with a small panel for Adobe Premiere Pro. Connect it to Claude Code, Claude Desktop or any other MCP client, describe the cut, and the assistant edits in the Premiere Pro on your own computer: importing footage, building sequences, cutting and moving clips, adding transitions, effects and markers, and exporting.</p>
 <p><a class="btn" href="https://github.com/vanshwason/sequence-relay-mcp">Get it on GitHub</a><a class="btn ghost" href="#setup">Set-up steps</a></p>
 
-<h2>What you can ask for</h2>
+<h2>AI video editing in Premiere Pro, in plain words</h2>
 <blockquote>Import everything in C:\Footage\trip, lay the clips out in order on a new sequence, add a cross dissolve between them and export an MP4.</blockquote><blockquote>Cut the clip on V1 at 12 seconds, remove the second half and close the gap.</blockquote><blockquote>Add a marker named &quot;Intro ends&quot; at 15 seconds and export a still frame from there.</blockquote>
 <p>If Premiere Pro is closed, the first request starts it.</p>
 
-<h2 id="setup">Set it up in three steps</h2>
+<h2 id="setup">Set up the Premiere Pro MCP server in three steps</h2>
 <p>You need <a href="https://nodejs.org">Node.js</a> 18 or later, Adobe Premiere Pro 25.6 or later (tested on 26.x), and an assistant that speaks MCP. It runs on Windows and macOS.</p>
 <ol>
 <li>Download it and install the panel (no admin rights needed):
@@ -46,7 +46,7 @@ For Claude Desktop and other clients, the <a href="https://github.com/vanshwason
 <li>Restart Premiere Pro once so it loads the panel, then ask for an edit in plain words.</li>
 </ol>
 
-<h2>The 56 tools</h2>
+<h2>The 56 Premiere Pro tools your assistant can use</h2>
 <dl><dt>Look</dt><dd><code>premiere_status</code> <code>premiere_capabilities</code> <code>list_sequences</code> <code>list_project_items</code> <code>item_info</code> <code>get_timeline</code> <code>get_selection</code> <code>list_markers</code> <code>get_sequence_settings</code> <code>list_effects</code> <code>get_clip_effects</code></dd><dt>Project</dt><dd><code>create_project</code> <code>open_project</code> <code>save_project</code> <code>import_files</code> <code>import_folder</code> <code>create_bin</code> <code>move_items</code> <code>rename_item</code> <code>set_label</code> <code>delete_items</code> <code>create_subclip</code> <code>create_matte</code> <code>relink_media</code></dd><dt>Sequences</dt><dd><code>create_sequence</code> <code>open_sequence</code> <code>duplicate_sequence</code> <code>create_subsequence</code> <code>set_playhead</code> <code>set_in_out</code> <code>set_work_area</code></dd><dt>Timeline</dt><dd><code>add_clip</code> <code>edit_clip</code> <code>copy_clip</code> <code>remove_clips</code> <code>razor</code> <code>set_speed</code> <code>set_track</code> <code>detect_scene_edits</code></dd><dt>Effects</dt><dd><code>apply_effect</code> <code>remove_effect</code> <code>set_effect_param</code> (give <code>at</code> to keyframe) <code>remove_keyframes</code> <code>add_transition</code> <code>remove_transition</code></dd><dt>Titles</dt><dd><code>add_text</code> <code>add_mogrt</code></dd><dt>Markers</dt><dd><code>add_marker</code> <code>edit_marker</code> <code>remove_marker</code></dd><dt>Speech to text</dt><dd><code>transcribe</code> <code>get_transcript</code></dd><dt>Export</dt><dd><code>export_sequence</code> <code>export_frame</code> <code>export_interchange</code> (FCP XML, OTIO, AAF)</dd><dt>Quit</dt><dd><code>quit_premiere</code></dd></dl>
 
 <h2>Built to be safe</h2>
@@ -58,6 +58,7 @@ For Claude Desktop and other clients, the <a href="https://github.com/vanshwason
 
 <h2>Questions</h2>
 <dl>
+<dt>Can Claude edit videos in Premiere Pro?</dt><dd>Yes, with a connector like this one. Add Sequence Relay to Claude Code or Claude Desktop, and Claude can build and change sequences in your own copy of Premiere Pro. It reads the timeline (clips, times, markers) and can export still frames to look at; it does not watch the video play.</dd><dt>Does it add AI features to Premiere Pro?</dt><dd>No. The AI is your assistant. Sequence Relay gives it 56 checked operations for cutting, arranging, effects and export, all done with the tools Premiere Pro already has.</dd><dt>Can it automate repetitive Premiere Pro work?</dt><dd>Yes. Importing a folder, laying clips out in order, adding the same transition between every clip, placing markers and exporting are all things you can ask for in one sentence.</dd>
 <dt>Is this an official Adobe or Anthropic product?</dt><dd>No. Sequence Relay is an independent, MIT-licensed project. You need your own licensed copy of Adobe Premiere Pro.</dd>
 <dt>Which assistants does it work with?</dt><dd>Any client that speaks the Model Context Protocol. It was built and tested with Claude Code.</dd>
 <dt>Does it work on a Mac?</dt><dd>The same files and steps are written for macOS, but so far it has only been run on Windows. Reports from Mac users are welcome on GitHub.</dd>
