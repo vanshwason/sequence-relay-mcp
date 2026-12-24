@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Describe the cut. Watch it happen. A typed request becomes four tool calls: razor, remove_clips, add_transition, export_sequence.">
+<img src="docs/assets/hero.svg" width="100%" alt="Describe the cut. Watch it happen. A typed request becomes four tool calls: razor, remove_clips, add_transition, export_sequence.">
 
 # Sequence Relay
 
@@ -75,7 +75,7 @@ Clips are named by track and position, like `V1:2`. Read `get_timeline` first; p
 
 ## How it works
 
-<img src="assets/flow.svg" width="100%" alt="AI assistant, then server.mjs over stdio, then the Sequence Relay panel over HTTP on 127.0.0.1, then Premiere Pro through its UXP API">
+<img src="docs/assets/flow.svg" width="100%" alt="AI assistant, then server.mjs over stdio, then the Sequence Relay panel over HTTP on 127.0.0.1, then Premiere Pro through its UXP API">
 
 - **`server.mjs`** is the MCP server: one file, no dependencies. It checks every input before anything reaches Premiere Pro.
 - **`plugin/`** is a small UXP panel that shows up in Premiere Pro as **Sequence Relay**. It loads when Premiere Pro starts, asks the server for work, and runs only the fixed operations written in `plugin/main.js`.

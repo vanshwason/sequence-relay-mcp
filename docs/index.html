@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sequence Relay: MCP server for Adobe Premiere Pro, for Claude and other AI assistants</title>
+<meta name="description" content="Free, open-source MCP server and panel that lets Claude or any other AI assistant edit video in the Adobe Premiere Pro on your own computer. 56 checked tools, local only, Windows and macOS.">
+<link rel="canonical" href="https://vanshwason.github.io/sequence-relay-mcp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sequence Relay: MCP server for Adobe Premiere Pro, for Claude and other AI assistants">
+<meta property="og:description" content="Free, open-source MCP server and panel that lets Claude or any other AI assistant edit video in the Adobe Premiere Pro on your own computer. 56 checked tools, local only, Windows and macOS.">
+<meta property="og:url" content="https://vanshwason.github.io/sequence-relay-mcp/">
+<style>*{box-sizing:border-box}body{margin:0;background:#0b0e1e;color:#d9def5;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 20px 56px}img{max-width:100%;height:auto;display:block;border-radius:14px}
+h1{font-size:2.3rem;line-height:1.15;margin:28px 0 6px;color:#fff}h2{font-size:1.35rem;margin:44px 0 10px;color:#fff}
+.sub{font-size:1.2rem;color:#aab4e6;margin:0 0 18px}a{color:#9db0ff}a:hover{color:#fff}
+.btn{display:inline-block;background:#5b6cff;color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:10px;margin:6px 8px 6px 0}
+.btn.ghost{background:none;border:1px solid #39407a;color:#d9def5}
+pre{background:#141936;border:1px solid #262d5c;border-radius:10px;padding:14px;overflow-x:auto;font-size:.88rem}code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+li{margin:6px 0}blockquote{margin:10px 0;padding:10px 16px;border-left:3px solid #5b6cff;background:#141936;border-radius:0 10px 10px 0}
+dt{font-weight:600;color:#fff;margin-top:14px}dd{margin:2px 0 0}dd code{display:inline-block;background:#141936;border-radius:6px;padding:1px 7px;margin:3px 2px 3px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid #262d5c;font-size:.85rem;color:#8f98c8}</style>
+</head>
+<body>
+<main>
+<img src="assets/hero.svg" width="1200" height="440" alt="Describe the cut. Watch it happen. A typed request becomes four tool calls: razor, remove_clips, add_transition, export_sequence.">
+<h1>Sequence Relay</h1>
+<p class="sub">An open-source MCP server for Adobe Premiere Pro. Works with Claude and other AI assistants.</p>
+<p>Sequence Relay is a free, open-source <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) server with a small panel for Adobe Premiere Pro. Connect it to Claude Code, Claude Desktop or any other MCP client, describe the cut, and the assistant edits in the Premiere Pro on your own computer: importing footage, building sequences, cutting and moving clips, adding transitions, effects and markers, and exporting.</p>
+<p><a class="btn" href="https://github.com/vanshwason/sequence-relay-mcp">Get it on GitHub</a><a class="btn ghost" href="#setup">Set-up steps</a></p>
+
+<h2>What you can ask for</h2>
+<blockquote>Import everything in C:\Footage\trip, lay the clips out in order on a new sequence, add a cross dissolve between them and export an MP4.</blockquote><blockquote>Cut the clip on V1 at 12 seconds, remove the second half and close the gap.</blockquote><blockquote>Add a marker named &quot;Intro ends&quot; at 15 seconds and export a still frame from there.</blockquote>
+<p>If Premiere Pro is closed, the first request starts it.</p>
+
+<h2 id="setup">Set it up in three steps</h2>
+<p>You need <a href="https://nodejs.org">Node.js</a> 18 or later, Adobe Premiere Pro 25.6 or later (tested on 26.x), and an assistant that speaks MCP. It runs on Windows and macOS.</p>
+<ol>
+<li>Download it and install the panel (no admin rights needed):
+<pre><code>git clone https://github.com/vanshwason/sequence-relay-mcp
+cd sequence-relay-mcp
+node setup.mjs</code></pre></li>
+<li>Add the server to your assistant. With Claude Code:
+<pre><code>claude mcp add --scope user sequence-relay -- node /full/path/to/sequence-relay-mcp/server.mjs</code></pre>
+For Claude Desktop and other clients, the <a href="https://github.com/vanshwason/sequence-relay-mcp#quick-start">README</a> has the JSON to paste.</li>
+<li>Restart Premiere Pro once so it loads the panel, then ask for an edit in plain words.</li>
+</ol>
+
+<h2>The 56 tools</h2>
+<dl><dt>Look</dt><dd><code>premiere_status</code> <code>premiere_capabilities</code> <code>list_sequences</code> <code>list_project_items</code> <code>item_info</code> <code>get_timeline</code> <code>get_selection</code> <code>list_markers</code> <code>get_sequence_settings</code> <code>list_effects</code> <code>get_clip_effects</code></dd><dt>Project</dt><dd><code>create_project</code> <code>open_project</code> <code>save_project</code> <code>import_files</code> <code>import_folder</code> <code>create_bin</code> <code>move_items</code> <code>rename_item</code> <code>set_label</code> <code>delete_items</code> <code>create_subclip</code> <code>create_matte</code> <code>relink_media</code></dd><dt>Sequences</dt><dd><code>create_sequence</code> <code>open_sequence</code> <code>duplicate_sequence</code> <code>create_subsequence</code> <code>set_playhead</code> <code>set_in_out</code> <code>set_work_area</code></dd><dt>Timeline</dt><dd><code>add_clip</code> <code>edit_clip</code> <code>copy_clip</code> <code>remove_clips</code> <code>razor</code> <code>set_speed</code> <code>set_track</code> <code>detect_scene_edits</code></dd><dt>Effects</dt><dd><code>apply_effect</code> <code>remove_effect</code> <code>set_effect_param</code> (give <code>at</code> to keyframe) <code>remove_keyframes</code> <code>add_transition</code> <code>remove_transition</code></dd><dt>Titles</dt><dd><code>add_text</code> <code>add_mogrt</code></dd><dt>Markers</dt><dd><code>add_marker</code> <code>edit_marker</code> <code>remove_marker</code></dd><dt>Speech to text</dt><dd><code>transcribe</code> <code>get_transcript</code></dd><dt>Export</dt><dd><code>export_sequence</code> <code>export_frame</code> <code>export_interchange</code> (FCP XML, OTIO, AAF)</dd><dt>Quit</dt><dd><code>quit_premiere</code></dd></dl>
+
+<h2>Built to be safe</h2>
+<ul><li><b>No script execution.</b> There is no "run this code" tool, so an assistant can only use the 56 fixed, checked operations.</li><li><b>Your files stay yours.</b> An export never overwrites a file, and deleting an item removes it from the project, never from disk.</li><li><b>Local only.</b> No telemetry and no cloud. The panel talks to 127.0.0.1 and nothing else.</li><li><b>Honest about gaps.</b> A feature your Premiere Pro build does not offer to plug-ins is reported as "not available".</li></ul>
+
+<h2>How it works</h2>
+<img src="assets/flow.svg" width="1200" height="180" alt="AI assistant, then server.mjs over stdio, then the Sequence Relay panel over HTTP on 127.0.0.1, then Premiere Pro through its UXP API" loading="lazy">
+<p>The assistant talks to one small server file on your computer. That file checks every request and passes it to the panel inside Premiere Pro, over an address only your own computer can reach. Two random secrets made during set-up stop web pages and other programs from joining in.</p>
+
+<h2>Questions</h2>
+<dl>
+<dt>Is this an official Adobe or Anthropic product?</dt><dd>No. Sequence Relay is an independent, MIT-licensed project. You need your own licensed copy of Adobe Premiere Pro.</dd>
+<dt>Which assistants does it work with?</dt><dd>Any client that speaks the Model Context Protocol. It was built and tested with Claude Code.</dd>
+<dt>Does it work on a Mac?</dt><dd>The same files and steps are written for macOS, but so far it has only been run on Windows. Reports from Mac users are welcome on GitHub.</dd>
+<dt>Is there one for Adobe Photoshop?</dt><dd>Yes: <a href="https://vanshwason.github.io/layer-relay-mcp/">Layer Relay</a>, the sister project for image editing.</dd>
+</dl>
+
+<footer>
+<p>Adobe and Adobe Premiere are either registered trademarks or trademarks of Adobe in the United States and/or other countries. Claude and Anthropic are trademarks of Anthropic, PBC. All other names belong to their owners.</p>
+<p>Sequence Relay is not affiliated with, endorsed by or sponsored by Adobe or Anthropic. Their names appear here only to say what it works with.</p>
+<p><a href="https://github.com/vanshwason/sequence-relay-mcp">Source code on GitHub</a> · <a href="https://github.com/vanshwason/sequence-relay-mcp/blob/main/LICENSE">MIT licence</a></p>
+</footer>
+</main>
+</body>
+</html>
