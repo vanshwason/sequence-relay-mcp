@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-labelledby="t">
+  <title id="t">AI assistant, then server.mjs over stdio, then the Layer Relay plugin over HTTP on 127.0.0.1, then the app through its UXP API</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1022"/><stop offset="1" stop-color="#171c36"/></linearGradient></defs>
+  <style>
+    .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .wire { stroke-dasharray: 5 6; animation: flow 1s linear infinite; }
+    .dot { animation: run 3.6s ease-in-out infinite both; }
+    .d2 { animation-delay: 1.2s; } .d3 { animation-delay: 2.4s; }
+    @keyframes flow { to { stroke-dashoffset: -11; } }
+    @keyframes run { 0% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 28% { opacity: 1; } 34%, 100% { transform: translateX(96px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .dot { opacity: 0; } }
+  </style>
+  <rect width="1200" height="180" rx="22" fill="url(#bg)"/>
+  <rect x="56" y="48" width="200" height="84" rx="14" fill="#090d1b" stroke="#2a3358"/>
+  <text class="sans" x="156" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">AI assistant</text>
+  <text class="sans" x="156" y="110" text-anchor="middle" font-size="12.5" fill="#96a0c6">any MCP client</text>
+  <line class="wire" x1="256" y1="90" x2="352" y2="90" stroke="#7c9cff" stroke-opacity=".7" stroke-width="1.5"/>
+  <circle class="dot d1" cx="256" cy="90" r="4.5" fill="#b48cff"/>
+  <text class="mono" x="304" y="76" text-anchor="middle" font-size="11" fill="#b9c6ff">stdio</text>
+  <rect x="352" y="48" width="200" height="84" rx="14" fill="#090d1b" stroke="#2a3358"/>
+  <text class="mono" x="452" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">server.mjs</text>
+  <text class="sans" x="452" y="110" text-anchor="middle" font-size="12.5" fill="#96a0c6">checks every input</text>
+  <line class="wire" x1="552" y1="90" x2="648" y2="90" stroke="#7c9cff" stroke-opacity=".7" stroke-width="1.5"/>
+  <circle class="dot d2" cx="552" cy="90" r="4.5" fill="#b48cff"/>
+  <text class="mono" x="600" y="76" text-anchor="middle" font-size="11" fill="#b9c6ff">127.0.0.1</text>
+  <rect x="648" y="48" width="200" height="84" rx="14" fill="#090d1b" stroke="#2a3358"/>
+  <text class="sans" x="748" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Sequence Relay panel</text>
+  <text class="sans" x="748" y="110" text-anchor="middle" font-size="12.5" fill="#96a0c6">fixed operations only</text>
+  <line class="wire" x1="848" y1="90" x2="944" y2="90" stroke="#7c9cff" stroke-opacity=".7" stroke-width="1.5"/>
+  <circle class="dot d3" cx="848" cy="90" r="4.5" fill="#b48cff"/>
+  <text class="mono" x="896" y="76" text-anchor="middle" font-size="11" fill="#b9c6ff">UXP API</text>
+  <rect x="944" y="48" width="200" height="84" rx="14" fill="#090d1b" stroke="#2a3358"/>
+  <text class="sans" x="1044" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">The app</text>
+  <text class="sans" x="1044" y="110" text-anchor="middle" font-size="12.5" fill="#96a0c6">one undo step per edit</text>
+</svg>

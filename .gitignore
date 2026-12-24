@@ -1,0 +1,6 @@
+.bridge-token
+.bridge-server-token
+plugin/config.js
+dist/
+node_modules/
+.DS_Store

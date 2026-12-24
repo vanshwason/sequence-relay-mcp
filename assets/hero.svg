@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Describe the cut. Watch it happen.</title>
+  <desc id="d">Animation: a typed request "Cut the pauses, add a fade, export an MP4" becomes four tool calls (razor, remove_clips, add_transition, export_sequence) while the clips on a timeline are cut, closed up and joined with fades.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1022"/><stop offset="1" stop-color="#171c36"/></linearGradient>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#7c9cff"/><stop offset=".55" stop-color="#b48cff"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27335f"/><stop offset="1" stop-color="#7d8fc4"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".06"/></pattern>
+    <clipPath id="card"><rect width="1200" height="440" rx="28"/></clipPath>
+    <clipPath id="box"><rect x="64" y="236" width="500" height="56" rx="12"/></clipPath>
+    <clipPath id="canvas"><rect x="688" y="98" width="432" height="272" rx="6"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .g1 { animation: drift 14s ease-in-out infinite alternate; }
+    .g2 { animation: drift 18s ease-in-out infinite alternate-reverse; }
+    .type { transform: translateX(373px); animation: type 12s infinite; }
+    .caret { animation: blink 1s steps(2, start) infinite; }
+    .chip { animation: 12s infinite both; }
+    .c1 { animation-name: c1; } .c2 { animation-name: c2; } .c3 { animation-name: c3; } .c4 { animation-name: c4; }
+    .cutmark { opacity: 0; animation: cutmark 12s infinite; }
+    .gap { opacity: 0; animation: gap 12s infinite; }
+    .b { transform: translateX(-40px); animation: slideb 12s infinite; }
+    .c { transform: translateX(-70px); animation: slidec 12s infinite; }
+    .fade { animation: fade 12s infinite; }
+    .toast { animation: c4 12s infinite both; }
+    .head { animation: play 6s linear infinite; }
+    @keyframes drift { to { transform: translate(40px, 24px); } }
+    @keyframes type { 0% { transform: translateX(0); animation-timing-function: steps(41, end); } 25%, 100% { transform: translateX(373px); } }
+    @keyframes blink { to { visibility: hidden; } }
+    @keyframes c1 { 0%, 26% { opacity: 0; transform: translateY(6px); } 29%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes c2 { 0%, 38% { opacity: 0; transform: translateY(6px); } 41%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes c3 { 0%, 50% { opacity: 0; transform: translateY(6px); } 53%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes c4 { 0%, 62% { opacity: 0; transform: translateY(6px); } 65%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+    @keyframes cutmark { 0%, 26% { opacity: 0; } 29%, 40% { opacity: 1; } 44%, 100% { opacity: 0; } }
+    @keyframes gap { 0%, 40% { opacity: 1; } 45%, 96% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes slideb { 0%, 44% { transform: translateX(0); } 50%, 96% { transform: translateX(-40px); } 100% { transform: translateX(0); } }
+    @keyframes slidec { 0%, 44% { transform: translateX(0); } 50%, 96% { transform: translateX(-70px); } 100% { transform: translateX(0); } }
+    @keyframes fade { 0%, 51% { opacity: 0; } 56%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes play { from { transform: translateX(0); } to { transform: translateX(318px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="440" fill="url(#bg)"/>
+    <circle class="g1" cx="170" cy="50" r="180" fill="#5b7cff" opacity=".34" filter="url(#blur)"/>
+    <circle class="g2" cx="1040" cy="430" r="200" fill="#ff8a5c" opacity=".2" filter="url(#blur)"/>
+    <rect width="1200" height="440" fill="url(#dots)"/>
+
+    <!-- left: words -->
+    <rect x="64" y="52" width="232" height="28" rx="14" fill="#7c9cff" fill-opacity=".1" stroke="#7c9cff" stroke-opacity=".45"/>
+    <text class="sans" x="180" y="71" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1.6" fill="#b9c6ff">OPEN SOURCE · MCP SERVER</text>
+    <text class="sans" x="62" y="140" font-size="50" font-weight="800" letter-spacing="-1" fill="#fff">Describe the cut.</text>
+    <text class="sans" x="62" y="198" font-size="50" font-weight="800" letter-spacing="-1" fill="url(#acc)">Watch it happen.</text>
+
+    <!-- the request, typed -->
+    <rect x="64" y="236" width="500" height="56" rx="12" fill="#090d1b" stroke="#2a3358"/>
+    <text class="mono" x="80" y="270" font-size="15" fill="#7c9cff">›</text>
+    <text class="mono" x="98" y="270" font-size="15" fill="#e6eaff" textLength="369" xml:space="preserve">Cut the pauses, add a fade, export an MP4</text>
+    <g clip-path="url(#box)"><g class="type">
+      <rect x="97" y="246" width="470" height="36" fill="#090d1b"/>
+      <rect class="caret" x="98" y="254" width="2" height="20" fill="#b48cff"/>
+    </g></g>
+
+    <!-- the tool calls it turns into -->
+    <g class="mono" font-size="13" fill="#d7defc">
+      <g class="chip c1"><rect x="64" y="314" width="84" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="80" cy="328" r="4" fill="#6ee7a8"/><text x="92" y="333">razor</text></g>
+      <g class="chip c2"><rect x="158" y="314" width="132" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="174" cy="328" r="4" fill="#6ee7a8"/><text x="186" y="333">remove_clips</text></g>
+      <g class="chip c3"><rect x="300" y="314" width="148" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="316" cy="328" r="4" fill="#6ee7a8"/><text x="328" y="333">add_transition</text></g>
+      <g class="chip c4"><rect x="458" y="314" width="156" height="28" rx="14" fill="#7c9cff" fill-opacity=".12" stroke="#7c9cff" stroke-opacity=".4"/><circle cx="474" cy="328" r="4" fill="#6ee7a8"/><text x="486" y="333">export_sequence</text></g>
+    </g>
+    <text class="sans" x="64" y="390" font-size="14" fill="#96a0c6">56 tools  ·  Windows + macOS  ·  no script execution  ·  stays on your computer</text>
+
+    <!-- right: the timeline being edited -->
+    <rect x="672" y="52" width="464" height="336" rx="14" fill="#090d1b" stroke="#2a3358"/>
+    <circle cx="694" cy="75" r="5" fill="#3a4470"/><circle cx="712" cy="75" r="5" fill="#3a4470"/><circle cx="730" cy="75" r="5" fill="#3a4470"/>
+    <text class="mono" x="904" y="80" text-anchor="middle" font-size="12" fill="#96a0c6">holiday cut</text>
+    <g clip-path="url(#canvas)">
+      <rect x="688" y="98" width="432" height="124" fill="url(#sky)"/>
+      <circle cx="1010" cy="158" r="26" fill="#ffe0b0"/>
+      <path d="M688 190 Q780 150 870 178 T1120 166 V222 H688Z" fill="#3c4a82"/>
+      <path d="M688 210 Q800 180 920 204 T1120 194 V222 H688Z" fill="#232c55"/>
+      <text class="mono" x="700" y="118" font-size="11" fill="#e6eaff" fill-opacity=".8">00:00:12:08</text>
+      <g class="toast"><rect x="930" y="186" width="178" height="28" rx="14" fill="#090d1b" fill-opacity=".85" stroke="#6ee7a8" stroke-opacity=".6"/><circle cx="946" cy="200" r="4" fill="#6ee7a8"/><text class="mono" x="958" y="205" font-size="12" fill="#d7ffe8">saved holiday.mp4</text></g>
+      <rect x="688" y="222" width="432" height="148" fill="#0d1226"/>
+      <g stroke="#3a4470" stroke-width="1"><line x1="724" y1="230" x2="724" y2="238"/><line x1="748" y1="230" x2="748" y2="235"/><line x1="772" y1="230" x2="772" y2="235"/><line x1="796" y1="230" x2="796" y2="235"/><line x1="820" y1="230" x2="820" y2="238"/><line x1="844" y1="230" x2="844" y2="235"/><line x1="868" y1="230" x2="868" y2="235"/><line x1="892" y1="230" x2="892" y2="235"/><line x1="916" y1="230" x2="916" y2="238"/><line x1="940" y1="230" x2="940" y2="235"/><line x1="964" y1="230" x2="964" y2="235"/><line x1="988" y1="230" x2="988" y2="235"/><line x1="1012" y1="230" x2="1012" y2="238"/><line x1="1036" y1="230" x2="1036" y2="235"/><line x1="1060" y1="230" x2="1060" y2="235"/><line x1="1084" y1="230" x2="1084" y2="235"/><line x1="1108" y1="230" x2="1108" y2="238"/></g>
+      <text class="mono" x="698" y="273" font-size="11" fill="#96a0c6">V1</text><text class="mono" x="698" y="321" font-size="11" fill="#96a0c6">A1</text>
+      <g><rect x="724" y="248" width="134" height="40" rx="5" fill="#7c9cff"/><rect x="724" y="296" width="134" height="40" rx="5" fill="#7c9cff" fill-opacity=".45"/></g>
+      <g class="gap"><rect x="860" y="248" width="38" height="40" rx="5" fill="#3a4470"/><rect x="860" y="296" width="38" height="40" rx="5" fill="#3a4470" fill-opacity=".45"/></g>
+      <g class="b"><rect x="900" y="248" width="108" height="40" rx="5" fill="#b48cff"/><rect x="900" y="296" width="108" height="40" rx="5" fill="#b48cff" fill-opacity=".45"/></g>
+      <g class="gap"><rect x="1010" y="248" width="28" height="40" rx="5" fill="#3a4470"/><rect x="1010" y="296" width="28" height="40" rx="5" fill="#3a4470" fill-opacity=".45"/></g>
+      <g class="c"><rect x="1040" y="248" width="70" height="40" rx="5" fill="#ff9e7a"/><rect x="1040" y="296" width="70" height="40" rx="5" fill="#ff9e7a" fill-opacity=".45"/></g>
+      <g class="cutmark" stroke="#fff" stroke-width="1.5"><line x1="859" y1="242" x2="859" y2="342"/><line x1="899" y1="242" x2="899" y2="342"/><line x1="1009" y1="242" x2="1009" y2="342"/><line x1="1039" y1="242" x2="1039" y2="342"/></g>
+      <g class="fade" fill="#fff" fill-opacity=".55"><path d="M847 248 H871 V288 H847Z M847 288 L871 248" stroke="#090d1b" stroke-width="1.5"/><path d="M957 248 H981 V288 H957Z M957 288 L981 248" stroke="#090d1b" stroke-width="1.5"/></g>
+      <g class="head"><line x1="724" y1="228" x2="724" y2="346" stroke="#6ee7a8" stroke-width="1.5"/><path d="M718 226 H730 L724 236Z" fill="#6ee7a8"/></g>
+    </g>
+  </g>
+</svg>
